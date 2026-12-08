@@ -5,7 +5,7 @@ letras e botões grandes, poucas perguntas, tudo separado por mês.
 
 | App | Cor | O que anota | Formas de pagamento |
 |---|---|---|---|
-| **Contas** | Verde | Valor, o que pagou, banco, data | Nu AP, Nu eu, Nu Eliseu, PS |
+| **Contas** | Rosa | Valor, o que pagou, banco, data | Nu AP, Nu eu, Nu Eliseu, PS |
 | **Mercado** | Azul | Valor, forma de pagamento, data | Ticket, Nu AP, Nu eu, PS |
 
 Nos dois dá para adicionar novas opções de pagamento em "+ Outro banco..." / "+ Outra forma...".
