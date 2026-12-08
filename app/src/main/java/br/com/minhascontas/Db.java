@@ -1,11 +1,17 @@
 package br.com.minhascontas;
 
+import android.content.ContentValues;
 import android.content.Context;
+import android.content.res.AssetManager;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.nio.charset.StandardCharsets;
 import java.text.NumberFormat;
 import java.util.Locale;
 
@@ -13,10 +19,12 @@ public class Db extends SQLiteOpenHelper {
     static final Locale BR = new Locale("pt", "BR");
 
     private final String descricaoFixa;
+    private final AssetManager assets;
 
     Db(Context context) {
-        super(context, "contas.db", null, 3);
+        super(context, "contas.db", null, 4);
         descricaoFixa = context.getString(R.string.descricao_fixa);
+        assets = context.getAssets();
     }
 
     @Override
@@ -33,6 +41,28 @@ public class Db extends SQLiteOpenHelper {
         // Mercado: o título fixo das compras mudou de "Compra no mercado" para "Mercado".
         if (antiga < 3 && !descricaoFixa.isEmpty()) {
             db.execSQL("UPDATE pagamento SET descricao = ? WHERE descricao = 'Compra no mercado'", new Object[]{descricaoFixa});
+        }
+        if (antiga < 4) importar(db);
+    }
+
+    // Importação única do caderno: assets/importar.csv (data;descricao;banco;valor), fora do git por ter dados pessoais.
+    private void importar(SQLiteDatabase db) {
+        try (BufferedReader in = new BufferedReader(new InputStreamReader(assets.open("importar.csv"), StandardCharsets.UTF_8))) {
+            in.readLine();
+            String linha;
+            while ((linha = in.readLine()) != null) {
+                String[] c = linha.split(";");
+                long centavos = c.length < 4 ? -1 : centavos(c[3]);
+                if (centavos <= 0) continue;
+                ContentValues v = new ContentValues();
+                v.put("data", c[0]);
+                v.put("descricao", c[1]);
+                v.put("banco", c[2]);
+                v.put("centavos", centavos);
+                db.insertOrThrow("pagamento", null, v);
+            }
+        } catch (IOException e) {
+            // Sem arquivo (Mercado ou build sem os dados): nada a importar.
         }
     }
 

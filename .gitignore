@@ -6,3 +6,5 @@ local.properties
 *.jks
 .idea/
 *.iml
+# Dados pessoais do caderno, importados uma vez no app Contas.
+app/src/contas/assets/importar.csv
