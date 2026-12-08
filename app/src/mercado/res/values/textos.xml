@@ -18,7 +18,7 @@
     <string name="apagado">Compra apagada</string>
     <string name="apagar">Apagar esta compra</string>
     <string name="pergunta_apagar">Apagar esta compra?</string>
-    <string name="descricao_fixa">Compra no mercado</string>
+    <string name="descricao_fixa">Mercado</string>
 
     <!-- Mostra a caixinha "Pago" (contas previstas não entram no total). -->
     <bool name="marcar_pago">false</bool>

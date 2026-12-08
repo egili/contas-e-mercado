@@ -12,8 +12,11 @@ import java.util.Locale;
 public class Db extends SQLiteOpenHelper {
     static final Locale BR = new Locale("pt", "BR");
 
+    private final String descricaoFixa;
+
     Db(Context context) {
-        super(context, "contas.db", null, 2);
+        super(context, "contas.db", null, 3);
+        descricaoFixa = context.getString(R.string.descricao_fixa);
     }
 
     @Override
@@ -27,6 +30,10 @@ public class Db extends SQLiteOpenHelper {
     public void onUpgrade(SQLiteDatabase db, int antiga, int nova) {
         // O que já estava anotado antes da versão 2 era pagamento feito.
         if (antiga < 2) db.execSQL("ALTER TABLE pagamento ADD COLUMN pago INTEGER NOT NULL DEFAULT 1");
+        // Mercado: o título fixo das compras mudou de "Compra no mercado" para "Mercado".
+        if (antiga < 3 && !descricaoFixa.isEmpty()) {
+            db.execSQL("UPDATE pagamento SET descricao = ? WHERE descricao = 'Compra no mercado'", new Object[]{descricaoFixa});
+        }
     }
 
     static String reais(long centavos) {
