@@ -7,6 +7,18 @@
     android:paddingTop="10dp"
     android:paddingBottom="10dp">
 
+    <CheckBox
+        android:id="@+id/pago"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="16dp"
+        android:buttonTint="#222222"
+        android:focusable="false"
+        android:minHeight="56dp"
+        android:text="Pago"
+        android:textColor="#222222"
+        android:textSize="18sp" />
+
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"

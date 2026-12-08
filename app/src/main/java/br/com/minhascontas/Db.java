@@ -13,17 +13,20 @@ public class Db extends SQLiteOpenHelper {
     static final Locale BR = new Locale("pt", "BR");
 
     Db(Context context) {
-        super(context, "contas.db", null, 1);
+        super(context, "contas.db", null, 2);
     }
 
     @Override
     public void onCreate(SQLiteDatabase db) {
         db.execSQL("CREATE TABLE pagamento (id INTEGER PRIMARY KEY AUTOINCREMENT, data TEXT NOT NULL,"
-                + " descricao TEXT NOT NULL, banco TEXT NOT NULL, centavos INTEGER NOT NULL)");
+                + " descricao TEXT NOT NULL, banco TEXT NOT NULL, centavos INTEGER NOT NULL,"
+                + " pago INTEGER NOT NULL DEFAULT 1)");
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int antiga, int nova) {
+        // O que já estava anotado antes da versão 2 era pagamento feito.
+        if (antiga < 2) db.execSQL("ALTER TABLE pagamento ADD COLUMN pago INTEGER NOT NULL DEFAULT 1");
     }
 
     static String reais(long centavos) {

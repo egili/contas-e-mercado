@@ -16,6 +16,7 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.Toast;
@@ -36,6 +37,7 @@ public class EditActivity extends Activity {
     private AutoCompleteTextView descricao;
     private Spinner banco;
     private Button botaoData;
+    private CheckBox pago;
     private ArrayAdapter<String> bancos;
     private int bancoAnterior;
 
@@ -65,6 +67,8 @@ public class EditActivity extends Activity {
         descricao = findViewById(R.id.descricao);
         banco = findViewById(R.id.banco);
         botaoData = findViewById(R.id.data);
+        pago = findViewById(R.id.pago);
+        if (!getResources().getBoolean(R.bool.marcar_pago)) pago.setVisibility(View.GONE);
         OUTRO = getString(R.string.outra_forma);
         String descricaoFixa = getString(R.string.descricao_fixa);
         if (!descricaoFixa.isEmpty()) {
@@ -99,7 +103,7 @@ public class EditActivity extends Activity {
         if (id != 0) {
             setTitle(R.string.titulo_editar);
             try (Cursor c = db.getReadableDatabase().rawQuery(
-                    "SELECT data, descricao, banco, centavos FROM pagamento WHERE id = ?", new String[]{String.valueOf(id)})) {
+                    "SELECT data, descricao, banco, centavos, pago FROM pagamento WHERE id = ?", new String[]{String.valueOf(id)})) {
                 if (c.moveToFirst()) {
                     String iso = c.getString(0);
                     data.set(Integer.parseInt(iso.substring(0, 4)), Integer.parseInt(iso.substring(5, 7)) - 1,
@@ -107,6 +111,7 @@ public class EditActivity extends Activity {
                     descricao.setText(c.getString(1), false);
                     bancoInicial = c.getString(2);
                     valor.setText(Db.paraCampo(c.getLong(3)));
+                    pago.setChecked(c.getInt(4) == 1);
                 }
             }
             View apagar = findViewById(R.id.apagar);
@@ -196,6 +201,7 @@ public class EditActivity extends Activity {
         v.put("descricao", desc);
         v.put("banco", nomeBanco);
         v.put("centavos", centavos);
+        v.put("pago", pago.isChecked() ? 1 : 0);
         if (id == 0) db.getWritableDatabase().insertOrThrow("pagamento", null, v);
         else db.getWritableDatabase().update("pagamento", v, "id = ?", new String[]{String.valueOf(id)});
 

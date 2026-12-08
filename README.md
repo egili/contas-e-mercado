@@ -14,6 +14,7 @@ Nos dois dá para adicionar novas opções de pagamento em "+ Outro banco..." / 
 
 - A tela principal mostra um mês por vez (setas ◀ ▶), com o total do mês e a lista de gastos.
 - Tocar em um gasto permite corrigir ou apagar.
+- No **Contas**, cada anotação tem a caixinha **Pago**. Desmarcada, é só previsão: aparece em cinza e não entra no total nem no "Total por banco". Dá para marcar direto na lista.
 - **Total por banco/pagamento** soma o mês por forma de pagamento.
 - **Enviar o mês** manda a lista do mês em texto (WhatsApp, e-mail...). Serve de cópia, mas o app não lê de volta.
 - No campo de valor, a tecla "." vira "," (o teclado numérico do Samsung não tem vírgula).

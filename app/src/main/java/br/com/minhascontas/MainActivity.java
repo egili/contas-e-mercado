@@ -2,10 +2,13 @@ package br.com.minhascontas;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.ContentValues;
 import android.content.Intent;
 import android.database.Cursor;
 import android.database.DatabaseUtils;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.CheckBox;
 import android.widget.ListView;
 import android.widget.SimpleCursorAdapter;
 import android.widget.TextView;
@@ -31,8 +34,9 @@ public class MainActivity extends Activity {
         txtTotal = findViewById(R.id.total);
 
         adapter = new SimpleCursorAdapter(this, R.layout.item_pagamento, null,
-                new String[]{"descricao", "data", "centavos"},
-                new int[]{R.id.descricao, R.id.detalhe, R.id.valor}, 0);
+                new String[]{"descricao", "data", "centavos", "pago"},
+                new int[]{R.id.descricao, R.id.detalhe, R.id.valor, R.id.pago}, 0);
+        boolean marcarPago = getResources().getBoolean(R.bool.marcar_pago);
         adapter.setViewBinder((view, c, coluna) -> {
             String nome = c.getColumnName(coluna);
             if (nome.equals("data")) {
@@ -42,6 +46,21 @@ public class MainActivity extends Activity {
             }
             if (nome.equals("centavos")) {
                 ((TextView) view).setText(Db.reais(c.getLong(coluna)));
+                // Previsão (não paga) fica cinza, porque não entra no total.
+                ((TextView) view).setTextColor(c.getInt(c.getColumnIndexOrThrow("pago")) == 1 ? 0xFF222222 : 0xFF999999);
+                return true;
+            }
+            if (nome.equals("pago")) {
+                CheckBox caixa = (CheckBox) view;
+                long id = c.getLong(c.getColumnIndexOrThrow("_id"));
+                caixa.setVisibility(marcarPago ? View.VISIBLE : View.GONE);
+                caixa.setChecked(c.getInt(coluna) == 1);
+                caixa.setOnClickListener(v -> {
+                    ContentValues valores = new ContentValues();
+                    valores.put("pago", caixa.isChecked() ? 1 : 0);
+                    db.getWritableDatabase().update("pagamento", valores, "id = ?", new String[]{String.valueOf(id)});
+                    carregar();
+                });
                 return true;
             }
             return false;
@@ -101,16 +120,16 @@ public class MainActivity extends Activity {
     private void carregar() {
         txtMes.setText(nomeMes());
         adapter.changeCursor(db.getReadableDatabase().rawQuery(
-                "SELECT id AS _id, descricao, data, banco, centavos FROM pagamento"
+                "SELECT id AS _id, descricao, data, banco, centavos, pago FROM pagamento"
                         + " WHERE data LIKE ? ORDER BY data DESC, id DESC", filtroMes()));
         txtTotal.setText(Db.reais(DatabaseUtils.longForQuery(db.getReadableDatabase(),
-                "SELECT COALESCE(SUM(centavos), 0) FROM pagamento WHERE data LIKE ?", filtroMes())));
+                "SELECT COALESCE(SUM(centavos), 0) FROM pagamento WHERE pago = 1 AND data LIKE ?", filtroMes())));
     }
 
     private void mostrarPorBanco() {
         StringBuilder texto = new StringBuilder();
         try (Cursor c = db.getReadableDatabase().rawQuery(
-                "SELECT banco, SUM(centavos) FROM pagamento WHERE data LIKE ? GROUP BY banco ORDER BY 2 DESC", filtroMes())) {
+                "SELECT banco, SUM(centavos) FROM pagamento WHERE pago = 1 AND data LIKE ? GROUP BY banco ORDER BY 2 DESC", filtroMes())) {
             while (c.moveToNext()) {
                 texto.append(c.getString(0)).append(":  ").append(Db.reais(c.getLong(1))).append("\n\n");
             }
@@ -124,17 +143,20 @@ public class MainActivity extends Activity {
 
     // shortcut: envia o mês como texto (sem restaurar de volta); trocar por arquivo + importação se precisar restaurar.
     private void enviarCopia() {
-        StringBuilder csv = new StringBuilder(nomeMes() + "\nData;Descrição;Forma de pagamento;Valor\n");
+        boolean marcarPago = getResources().getBoolean(R.bool.marcar_pago);
+        StringBuilder csv = new StringBuilder(nomeMes() + "\nData;Descrição;Forma de pagamento;Valor" + (marcarPago ? ";Pago" : "") + "\n");
         try (Cursor c = db.getReadableDatabase().rawQuery(
-                "SELECT data, descricao, banco, centavos FROM pagamento WHERE data LIKE ? ORDER BY data, id", filtroMes())) {
+                "SELECT data, descricao, banco, centavos, pago FROM pagamento WHERE data LIKE ? ORDER BY data, id", filtroMes())) {
             while (c.moveToNext()) {
                 csv.append(Db.dataBr(c.getString(0))).append(';')
                         .append(c.getString(1).replace(';', ',')).append(';')
                         .append(c.getString(2).replace(';', ',')).append(';')
-                        .append(Db.paraCampo(c.getLong(3))).append('\n');
+                        .append(Db.paraCampo(c.getLong(3)));
+                if (marcarPago) csv.append(c.getInt(4) == 1 ? ";Sim" : ";Não");
+                csv.append('\n');
             }
         }
-        csv.append("Total do mês;;;").append(txtTotal.getText());
+        csv.append("Total pago no mês;;;").append(txtTotal.getText());
         Intent envio = new Intent(Intent.ACTION_SEND)
                 .setType("text/plain")
                 .putExtra(Intent.EXTRA_SUBJECT, getString(R.string.app_name) + " - " + nomeMes())
