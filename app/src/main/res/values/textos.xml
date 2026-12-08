@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="principal">#2E7D32</color>
+    <color name="escura">#1B5E20</color>
+
+    <string name="app_name">Contas</string>
+    <string name="total_mes">Total pago no mês</string>
+    <string name="anotar">+  ANOTAR PAGAMENTO</string>
+    <string name="vazio">Nenhum pagamento anotado neste mês</string>
+    <string name="por_forma">Total por banco</string>
+    <string name="pergunta_forma">De qual banco?</string>
+    <string name="outra_forma">+ Outro banco...</string>
+    <string name="nome_forma">Nome do banco</string>
+    <string name="titulo_novo">Anotar pagamento</string>
+    <string name="titulo_editar">Alterar pagamento</string>
+    <string name="salvo">Pagamento anotado!</string>
+    <string name="apagado">Pagamento apagado</string>
+    <string name="apagar">Apagar este pagamento</string>
+    <string name="pergunta_apagar">Apagar este pagamento?</string>
+    <!-- Vazio = pergunta "O que pagou?"; preenchido = campo escondido e salvo com este texto. -->
+    <string name="descricao_fixa"></string>
+
+    <string-array name="formas">
+        <item>Nu AP</item>
+        <item>Nu eu</item>
+        <item>Nu Eliseu</item>
+        <item>PS</item>
+    </string-array>
+</resources>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            style="@style/Rotulo"
+            android:layout_marginTop="0dp"
+            android:text="Quanto pagou?" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="R$"
+                android:textColor="#222222"
+                android:textSize="32sp" />
+
+            <EditText
+                android:id="@+id/valor"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:digits="0123456789,."
+                android:hint="0,00"
+                android:inputType="numberDecimal"
+                android:textSize="32sp" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/Rotulo"
+            android:id="@+id/rotuloDescricao"
+            android:text="O que pagou?" />
+
+        <AutoCompleteTextView
+            android:id="@+id/descricao"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:completionThreshold="1"
+            android:hint="Ex: Conta de luz"
+            android:inputType="textCapSentences"
+            android:textSize="22sp" />
+
+        <TextView
+            style="@style/Rotulo"
+            android:text="@string/pergunta_forma" />
+
+        <Spinner
+            android:id="@+id/banco"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp" />
+
+        <TextView
+            style="@style/Rotulo"
+            android:text="Quando pagou? (toque para mudar)" />
+
+        <Button
+            android:id="@+id/data"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:textAllCaps="false"
+            android:textSize="20sp" />
+
+        <Button
+            android:id="@+id/salvar"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:layout_marginTop="32dp"
+            android:backgroundTint="@color/principal"
+            android:text="SALVAR"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/apagar"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="#C62828"
+            android:text="@string/apagar"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>

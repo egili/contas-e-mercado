@@ -1,0 +1,56 @@
+package br.com.minhascontas;
+
+import android.content.Context;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.text.NumberFormat;
+import java.util.Locale;
+
+public class Db extends SQLiteOpenHelper {
+    static final Locale BR = new Locale("pt", "BR");
+
+    Db(Context context) {
+        super(context, "contas.db", null, 1);
+    }
+
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE pagamento (id INTEGER PRIMARY KEY AUTOINCREMENT, data TEXT NOT NULL,"
+                + " descricao TEXT NOT NULL, banco TEXT NOT NULL, centavos INTEGER NOT NULL)");
+    }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int antiga, int nova) {
+    }
+
+    static String reais(long centavos) {
+        return NumberFormat.getCurrencyInstance(BR).format(BigDecimal.valueOf(centavos, 2));
+    }
+
+    static String paraCampo(long centavos) {
+        return BigDecimal.valueOf(centavos, 2).toPlainString().replace('.', ',');
+    }
+
+    /** yyyy-MM-dd -> dd/MM/yyyy */
+    static String dataBr(String iso) {
+        return iso.substring(8, 10) + "/" + iso.substring(5, 7) + "/" + iso.substring(0, 4);
+    }
+
+    /** Aceita "45,90", "45.90", "1.500" e "1.500,50". Devolve -1 se não for um valor. */
+    static long centavos(String texto) {
+        String s = texto.trim().replace("R$", "").replace(" ", "");
+        if (s.contains(",")) {
+            s = s.replace(".", "").replace(",", ".");
+        } else if (s.indexOf('.') != s.lastIndexOf('.') || (s.contains(".") && s.length() - s.lastIndexOf('.') == 4)) {
+            s = s.replace(".", "");
+        }
+        try {
+            return new BigDecimal(s).setScale(2, RoundingMode.HALF_UP).movePointRight(2).longValueExact();
+        } catch (NumberFormatException | ArithmeticException e) {
+            return -1;
+        }
+    }
+}

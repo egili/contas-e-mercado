@@ -1,0 +1,64 @@
+# Contas e Mercado
+
+Dois apps Android simples para anotar gastos, feitos para quem não tem familiaridade com tecnologia:
+letras e botões grandes, poucas perguntas, tudo separado por mês.
+
+| App | Cor | O que anota | Formas de pagamento |
+|---|---|---|---|
+| **Contas** | Verde | Valor, o que pagou, banco, data | Nu AP, Nu eu, Nu Eliseu, PS |
+| **Mercado** | Azul | Valor, forma de pagamento, data | Ticket, Nu AP, Nu eu, PS |
+
+Nos dois dá para adicionar novas opções de pagamento em "+ Outro banco..." / "+ Outra forma...".
+
+## Como funciona
+
+- A tela principal mostra um mês por vez (setas ◀ ▶), com o total do mês e a lista de gastos.
+- Tocar em um gasto permite corrigir ou apagar.
+- **Total por banco/pagamento** soma o mês por forma de pagamento.
+- **Enviar o mês** manda a lista do mês em texto (WhatsApp, e-mail...). Serve de cópia, mas o app não lê de volta.
+- No campo de valor, a tecla "." vira "," (o teclado numérico do Samsung não tem vírgula).
+
+Os dados ficam só no aparelho (SQLite). Os dois apps são instalados separadamente e **não compartilham dados**.
+
+Requisito: Android 6.0 (API 23) ou mais novo.
+
+## Estrutura
+
+Um único código gera os dois apps usando *product flavors* do Gradle:
+
+```
+app/src/main/       código e telas comuns (textos e cores padrão = Contas)
+app/src/mercado/    textos, cores e formas de pagamento do Mercado
+```
+
+| Flavor | applicationId |
+|---|---|
+| `contas` | `br.com.minhascontas` |
+| `mercado` | `br.com.minhascontas.mercado` |
+
+Para mudar textos, cores ou a lista de pagamentos de um app, edite o `res/values/textos.xml` correspondente.
+
+## Compilar e instalar
+
+Precisa de JDK 17 e do Android SDK (platform 35, build-tools 35). Crie um `local.properties` com:
+
+```
+sdk.dir=/caminho/para/Android/Sdk
+```
+
+Depois:
+
+```bash
+./gradlew testContasDebugUnitTest assembleDebug
+
+adb install -r app/build/outputs/apk/contas/debug/app-contas-debug.apk
+adb install -r app/build/outputs/apk/mercado/debug/app-mercado-debug.apk
+```
+
+`install -r` atualiza o app mantendo os dados anotados.
+
+## Atenção: chave de assinatura
+
+Os APKs são assinados com a chave de debug em `~/.android/debug.keystore` (fora do repositório).
+Para atualizar os apps no tablet sem perder os dados, é preciso usar **a mesma chave**.
+Guarde uma cópia desse arquivo; se compilar em outro computador, copie-o para lá antes.
