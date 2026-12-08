@@ -81,7 +81,7 @@
             android:buttonTint="@color/caixa_pago"
             android:checked="true"
             android:minHeight="56dp"
-            android:text="Já foi pago (desmarque se for só previsão)"
+            android:text="Já foi pago"
             android:textColor="#222222"
             android:textSize="20sp" />
 

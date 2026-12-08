@@ -55,6 +55,7 @@ public class MainActivity extends Activity {
                 long id = c.getLong(c.getColumnIndexOrThrow("_id"));
                 caixa.setVisibility(marcarPago ? View.VISIBLE : View.GONE);
                 caixa.setChecked(c.getInt(coluna) == 1);
+                caixa.setText(caixa.isChecked() ? "Pago" : "Não pago");
                 caixa.setOnClickListener(v -> {
                     ContentValues valores = new ContentValues();
                     valores.put("pago", caixa.isChecked() ? 1 : 0);

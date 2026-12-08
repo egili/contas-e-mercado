@@ -15,7 +15,7 @@
         android:buttonTint="@color/caixa_pago"
         android:focusable="false"
         android:minHeight="56dp"
-        android:text="Pago"
+        android:minWidth="150dp"
         android:textColor="#222222"
         android:textSize="18sp" />
 
