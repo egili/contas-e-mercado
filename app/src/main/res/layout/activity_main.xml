@@ -64,7 +64,7 @@
         android:layout_marginBottom="12dp"
         android:backgroundTint="@color/principal"
         android:text="@string/anotar"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/texto_botao"
         android:textSize="22sp"
         android:textStyle="bold" />
 

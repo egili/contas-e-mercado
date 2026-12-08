@@ -2,6 +2,7 @@
 <resources>
     <color name="principal">#1565C0</color>
     <color name="escura">#0D47A1</color>
+    <color name="texto_botao">#FFFFFF</color>
 
     <string name="app_name">Mercado</string>
     <string name="total_mes">Total gasto no mercado no mês</string>

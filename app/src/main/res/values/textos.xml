@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="principal">#D9628A</color>
-    <color name="escura">#B04A6E</color>
+    <color name="principal">#FFE082</color>
+    <color name="escura">#F9A825</color>
+    <color name="texto_botao">#4E3B00</color>
 
     <string name="app_name">Contas</string>
     <string name="total_mes">Total pago no mês</string>

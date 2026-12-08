@@ -80,7 +80,7 @@
             android:layout_marginTop="32dp"
             android:backgroundTint="@color/principal"
             android:text="SALVAR"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/texto_botao"
             android:textSize="24sp"
             android:textStyle="bold" />
 
