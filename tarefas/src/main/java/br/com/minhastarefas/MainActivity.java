@@ -3,6 +3,7 @@ package br.com.minhastarefas;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.DatePickerDialog;
+import android.app.TimePickerDialog;
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.DatabaseUtils;
@@ -30,6 +31,7 @@ import java.util.Locale;
 public class MainActivity extends Activity {
     static final Locale BR = new Locale("pt", "BR");
     private static final String SEM_DATA = "Escolher a data (toque aqui)";
+    private static final String SEM_HORA = "Hora (opcional, toque aqui)";
 
     private Banco db;
     private SimpleCursorAdapter adapter;
@@ -38,9 +40,12 @@ public class MainActivity extends Activity {
     private TextView txtVazio;
     private EditText texto;
     private Button botaoData;
+    private Button botaoHora;
     private boolean pedirData;
     /** Data escolhida para o novo item (yyyy-MM-dd), ou "" se ainda não escolheu. */
     private String dataNova = "";
+    /** Hora escolhida para o novo item (HH:mm), ou "" se não tiver. */
+    private String horaNova = "";
     /** 0 = em aberto (Pendentes / A fazer), 1 = feitas (Resolvidos / Realizados). */
     private int coluna;
 
@@ -62,6 +67,13 @@ public class MainActivity extends Activity {
                 dataNova = iso;
                 botaoData.setText(dataTexto(iso, Calendar.getInstance()));
             }));
+            botaoHora = findViewById(R.id.hora);
+            botaoHora.setVisibility(View.VISIBLE);
+            botaoHora.setText(SEM_HORA);
+            botaoHora.setOnClickListener(v -> escolherHora(horaNova, h -> {
+                horaNova = h;
+                botaoHora.setText(h.isEmpty() ? SEM_HORA : "Às " + h);
+            }));
         }
 
         adapter = new SimpleCursorAdapter(this, R.layout.item_tarefa, null,
@@ -71,7 +83,8 @@ public class MainActivity extends Activity {
             if (view.getId() == R.id.detalhe) {
                 String iso = c.getString(col);
                 view.setVisibility(iso.isEmpty() ? View.GONE : View.VISIBLE);
-                ((TextView) view).setText(iso.isEmpty() ? "" : dataTexto(iso, Calendar.getInstance()));
+                String hora = c.getString(c.getColumnIndexOrThrow("hora"));
+                ((TextView) view).setText(iso.isEmpty() ? "" : dataTexto(iso, Calendar.getInstance()) + (hora.isEmpty() ? "" : " às " + hora));
                 return true;
             }
             if (view.getId() == R.id.apagar) {
@@ -156,6 +169,16 @@ public class MainActivity extends Activity {
         }, c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH)).show();
     }
 
+    /** Relógio de 24 h; "Sem hora" apaga a hora escolhida. */
+    private void escolherHora(String atual, AoEscolher ao) {
+        int h = atual.isEmpty() ? 8 : Integer.parseInt(atual.substring(0, 2));
+        int m = atual.isEmpty() ? 0 : Integer.parseInt(atual.substring(3, 5));
+        TimePickerDialog d = new TimePickerDialog(this,
+                (picker, hora, min) -> ao.data(String.format(Locale.US, "%02d:%02d", hora, min)), h, m, true);
+        d.setButton(TimePickerDialog.BUTTON_NEUTRAL, "Sem hora", (x, w) -> ao.data(""));
+        d.show();
+    }
+
     private void mudarColuna(int nova) {
         coluna = nova;
         carregar();
@@ -172,8 +195,8 @@ public class MainActivity extends Activity {
 
         String[] filtro = {String.valueOf(coluna)};
         adapter.changeCursor(db.getReadableDatabase().rawQuery(
-                "SELECT id AS _id, descricao, feita, data FROM tarefa WHERE feita = ? ORDER BY "
-                        + (aberta ? "data, id" : "resolvida_em DESC, id DESC"), filtro));
+                "SELECT id AS _id, descricao, feita, data, hora FROM tarefa WHERE feita = ? ORDER BY "
+                        + (aberta ? "data, hora, id" : "resolvida_em DESC, id DESC"), filtro));
         int n = (int) DatabaseUtils.longForQuery(db.getReadableDatabase(),
                 "SELECT COUNT(*) FROM tarefa WHERE feita = ?", filtro);
         txtContagem.setText(plural(this, aberta ? R.plurals.contagem_aberta : R.plurals.contagem_feita, n));
@@ -194,10 +217,15 @@ public class MainActivity extends Activity {
         ContentValues v = new ContentValues();
         v.put("descricao", t);
         v.put("data", dataNova);
+        v.put("hora", horaNova);
         db.getWritableDatabase().insertOrThrow("tarefa", null, v);
         texto.setText("");
-        dataNova = "";
-        botaoData.setText(SEM_DATA);
+        if (pedirData) {
+            dataNova = "";
+            horaNova = "";
+            botaoData.setText(SEM_DATA);
+            botaoHora.setText(SEM_HORA);
+        }
         ((InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(texto.getWindowToken(), 0);
         Toast.makeText(this, R.string.adicionada, Toast.LENGTH_SHORT).show();
         carregar();
@@ -215,6 +243,7 @@ public class MainActivity extends Activity {
     private void alterar(long id) {
         String[] arg = {String.valueOf(id)};
         String[] data = {DatabaseUtils.stringForQuery(db.getReadableDatabase(), "SELECT data FROM tarefa WHERE id = ?", arg)};
+        String[] hora = {DatabaseUtils.stringForQuery(db.getReadableDatabase(), "SELECT hora FROM tarefa WHERE id = ?", arg)};
         LinearLayout campos = new LinearLayout(this);
         campos.setOrientation(LinearLayout.VERTICAL);
         int margem = (int) (20 * getResources().getDisplayMetrics().density);
@@ -234,6 +263,15 @@ public class MainActivity extends Activity {
                 botao.setText(dataTexto(iso, Calendar.getInstance()));
             }));
             campos.addView(botao);
+            Button botaoH = new Button(this);
+            botaoH.setAllCaps(false);
+            botaoH.setTextSize(20);
+            botaoH.setText(hora[0].isEmpty() ? SEM_HORA : "Às " + hora[0]);
+            botaoH.setOnClickListener(v -> escolherHora(hora[0], h -> {
+                hora[0] = h;
+                botaoH.setText(h.isEmpty() ? SEM_HORA : "Às " + h);
+            }));
+            campos.addView(botaoH);
         }
         new AlertDialog.Builder(this)
                 .setTitle(R.string.alterar)
@@ -244,6 +282,7 @@ public class MainActivity extends Activity {
                     ContentValues v = new ContentValues();
                     v.put("descricao", t);
                     v.put("data", data[0]);
+                    v.put("hora", hora[0]);
                     db.getWritableDatabase().update("tarefa", v, "id = ?", arg);
                     carregar();
                 })
@@ -268,18 +307,20 @@ public class MainActivity extends Activity {
 
     static class Banco extends SQLiteOpenHelper {
         Banco(Context context) {
-            super(context, "tarefas.db", null, 2);
+            super(context, "tarefas.db", null, 3);
         }
 
         @Override
         public void onCreate(SQLiteDatabase db) {
             db.execSQL("CREATE TABLE tarefa (id INTEGER PRIMARY KEY AUTOINCREMENT, descricao TEXT NOT NULL,"
-                    + " feita INTEGER NOT NULL DEFAULT 0, resolvida_em INTEGER NOT NULL DEFAULT 0, data TEXT NOT NULL DEFAULT '')");
+                    + " feita INTEGER NOT NULL DEFAULT 0, resolvida_em INTEGER NOT NULL DEFAULT 0, data TEXT NOT NULL DEFAULT '',"
+                    + " hora TEXT NOT NULL DEFAULT '')");
         }
 
         @Override
         public void onUpgrade(SQLiteDatabase db, int antiga, int nova) {
             if (antiga < 2) db.execSQL("ALTER TABLE tarefa ADD COLUMN data TEXT NOT NULL DEFAULT ''");
+            if (antiga < 3) db.execSQL("ALTER TABLE tarefa ADD COLUMN hora TEXT NOT NULL DEFAULT ''");
         }
     }
 }

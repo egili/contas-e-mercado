@@ -42,10 +42,11 @@ public class Lembrete extends BroadcastReceiver {
         try (MainActivity.Banco db = new MainActivity.Banco(context)) {
             int n = (int) DatabaseUtils.longForQuery(db.getReadableDatabase(), "SELECT COUNT(*) FROM tarefa WHERE feita = 0", null);
             if (n > 0) avisar(context, 1, MainActivity.plural(context, R.plurals.lembrete, n));
-            try (Cursor c = db.getReadableDatabase().rawQuery("SELECT id, descricao FROM tarefa WHERE feita = 0 AND data = ?",
+            try (Cursor c = db.getReadableDatabase().rawQuery("SELECT id, descricao, hora FROM tarefa WHERE feita = 0 AND data = ?",
                     new String[]{MainActivity.iso(amanha)})) {
                 // Um aviso por item, com id próprio para não substituir os outros.
-                while (c.moveToNext()) avisar(context, 1000 + c.getInt(0), "Amanhã: " + c.getString(1));
+                while (c.moveToNext()) avisar(context, 1000 + c.getInt(0),
+                        "Amanhã" + (c.getString(2).isEmpty() ? "" : " às " + c.getString(2)) + ": " + c.getString(1));
             }
         }
     }

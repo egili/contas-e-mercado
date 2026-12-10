@@ -15,7 +15,8 @@ Além desses, o módulo `tarefas/` gera mais dois apps (flavors `tarefas` e `age
 - **Tarefas** (verde pastel, `br.com.minhastarefas`): lista com duas colunas, **Pendentes** e **Resolvidos** (setas ◀ ▶),
   caixinha para marcar como feita, lixeira para apagar e lembrete diário às 9h: "Você tem X tarefas pendentes".
 - **Agenda Médica** (vermelho pastel, `br.com.minhastarefas.agenda`): o mesmo, para consultas e exames, com colunas
-  **A fazer** e **Realizados** e data de realização. Além do lembrete diário, avisa na véspera: "Amanhã: Cardiologista".
+  **A fazer** e **Realizados**, data de realização obrigatória e hora opcional. Além do lembrete diário, avisa na
+  véspera: "Amanhã às 14:00: Cardiologista".
 
 Nos dois dá para adicionar novas opções de pagamento em "+ Outro banco..." / "+ Outra forma...".
 
