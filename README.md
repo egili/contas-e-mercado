@@ -9,6 +9,7 @@ letras e botões grandes, poucas perguntas, tudo separado por mês.
 | **Mercado** | Azul | Valor, forma de pagamento, data | Ticket, Nu AP, Nu eu, PS, Dinheiro |
 | **Outros** | Roxo pastel | Valor, o que comprou, forma de pagamento, data | Ticket, Nu AP, Nu eu, PS, Dinheiro |
 | **Contas (simples)** | Amarelo | Valor, o que pagou, data, pago/não pago (sem forma de pagamento) | — |
+| **Mercado (simples)** | Azul | Valor, data (sem forma de pagamento) | — |
 
 Além desses, o módulo `tarefas/` gera mais dois apps (flavors `tarefas` e `agenda`):
 
@@ -70,6 +71,8 @@ Depois:
 adb install -r app/build/outputs/apk/contas/debug/app-contas-debug.apk
 adb install -r app/build/outputs/apk/mercado/debug/app-mercado-debug.apk
 adb install -r app/build/outputs/apk/outros/debug/app-outros-debug.apk
+adb install -r app/build/outputs/apk/simples/debug/app-simples-debug.apk
+adb install -r app/build/outputs/apk/mercadosimples/debug/app-mercadosimples-debug.apk
 adb install -r tarefas/build/outputs/apk/tarefas/debug/tarefas-tarefas-debug.apk
 adb install -r tarefas/build/outputs/apk/agenda/debug/tarefas-agenda-debug.apk
 ```

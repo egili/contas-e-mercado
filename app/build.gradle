@@ -31,6 +31,11 @@ android {
             dimension 'app'
             applicationIdSuffix '.simples'
         }
+        // Mercado sem forma de pagamento (celular com Android 13).
+        mercadosimples {
+            dimension 'app'
+            applicationIdSuffix '.mercado.simples'
+        }
     }
 }
 

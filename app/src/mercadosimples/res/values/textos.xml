@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="principal">#1565C0</color>
+    <color name="escura">#0D47A1</color>
+    <color name="texto_botao">#FFFFFF</color>
+
+    <string name="app_name">Mercado</string>
+    <string name="total_mes">Total gasto no mercado no mês</string>
+    <string name="anotar">+  ANOTAR COMPRA</string>
+    <string name="vazio">Nenhuma compra anotada neste mês</string>
+    <string name="por_forma">Total por pagamento</string>
+    <string name="pergunta_forma">Como pagou?</string>
+    <string name="outra_forma">+ Outra forma...</string>
+    <string name="nome_forma">Nome da forma de pagamento</string>
+    <string name="titulo_novo">Anotar compra do mercado</string>
+    <string name="titulo_editar">Alterar compra</string>
+    <string name="salvo">Compra anotada!</string>
+    <string name="apagado">Compra apagada</string>
+    <string name="apagar">Apagar esta compra</string>
+    <string name="pergunta_apagar">Apagar esta compra?</string>
+    <string name="descricao_fixa">Mercado</string>
+
+    <!-- Mostra a caixinha "Pago" (contas previstas não entram no total). -->
+    <bool name="marcar_pago">false</bool>
+    <!-- Sem pergunta de forma de pagamento (celular com Android 13). -->
+    <bool name="pedir_forma">false</bool>
+
+    <string-array name="formas">
+        <item>Ticket</item>
+        <item>Nu AP</item>
+        <item>Nu eu</item>
+        <item>PS</item>
+        <item>Dinheiro</item>
+    </string-array>
+</resources>
