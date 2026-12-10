@@ -1,6 +1,6 @@
 # Contas, Mercado e Outros
 
-Três apps Android simples para anotar gastos, feitos para quem não tem familiaridade com tecnologia:
+Apps Android simples para anotar gastos, feitos para quem não tem familiaridade com tecnologia:
 letras e botões grandes, poucas perguntas, tudo separado por mês.
 
 | App | Cor | O que anota | Formas de pagamento |
@@ -8,6 +8,7 @@ letras e botões grandes, poucas perguntas, tudo separado por mês.
 | **Contas** | Amarelo | Valor, o que pagou, banco, data | Nu AP, Nu eu, Nu Eliseu, PS, Dinheiro |
 | **Mercado** | Azul | Valor, forma de pagamento, data | Ticket, Nu AP, Nu eu, PS, Dinheiro |
 | **Outros** | Roxo pastel | Valor, o que comprou, forma de pagamento, data | Ticket, Nu AP, Nu eu, PS, Dinheiro |
+| **Contas (simples)** | Amarelo | Valor, o que pagou, data, pago/não pago (sem forma de pagamento) | — |
 
 Nos dois dá para adicionar novas opções de pagamento em "+ Outro banco..." / "+ Outra forma...".
 
@@ -26,12 +27,13 @@ Requisito: Android 6.0 (API 23) ou mais novo.
 
 ## Estrutura
 
-Um único código gera os três apps usando *product flavors* do Gradle:
+Um único código gera todos os apps usando *product flavors* do Gradle:
 
 ```
 app/src/main/       código e telas comuns (textos e cores padrão = Contas)
 app/src/mercado/    textos, cores e formas de pagamento do Mercado
 app/src/outros/     textos, cores e formas de pagamento do Outros
+app/src/simples/    Contas sem forma de pagamento (para o aparelho com Android 13)
 ```
 
 | Flavor | applicationId |
@@ -39,6 +41,7 @@ app/src/outros/     textos, cores e formas de pagamento do Outros
 | `contas` | `br.com.minhascontas` |
 | `mercado` | `br.com.minhascontas.mercado` |
 | `outros` | `br.com.minhascontas.outros` |
+| `simples` | `br.com.minhascontas.simples` |
 
 Para mudar textos, cores ou a lista de pagamentos de um app, edite o `res/values/textos.xml` correspondente.
 

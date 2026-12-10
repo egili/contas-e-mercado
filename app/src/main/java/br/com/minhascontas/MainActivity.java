@@ -40,8 +40,8 @@ public class MainActivity extends Activity {
         adapter.setViewBinder((view, c, coluna) -> {
             String nome = c.getColumnName(coluna);
             if (nome.equals("data")) {
-                ((TextView) view).setText(Db.dataBr(c.getString(coluna)) + "  •  "
-                        + c.getString(c.getColumnIndexOrThrow("banco")));
+                String banco = c.getString(c.getColumnIndexOrThrow("banco"));
+                ((TextView) view).setText(Db.dataBr(c.getString(coluna)) + (banco.isEmpty() ? "" : "  •  " + banco));
                 return true;
             }
             if (nome.equals("centavos")) {
@@ -75,6 +75,7 @@ public class MainActivity extends Activity {
         findViewById(R.id.anterior).setOnClickListener(v -> mudarMes(-1));
         findViewById(R.id.proximo).setOnClickListener(v -> mudarMes(1));
         findViewById(R.id.porBanco).setOnClickListener(v -> mostrarPorBanco());
+        if (!getResources().getBoolean(R.bool.pedir_forma)) findViewById(R.id.porBanco).setVisibility(View.GONE);
         findViewById(R.id.enviar).setOnClickListener(v -> enviarCopia());
     }
 
@@ -145,19 +146,21 @@ public class MainActivity extends Activity {
     // shortcut: envia o mês como texto (sem restaurar de volta); trocar por arquivo + importação se precisar restaurar.
     private void enviarCopia() {
         boolean marcarPago = getResources().getBoolean(R.bool.marcar_pago);
-        StringBuilder csv = new StringBuilder(nomeMes() + "\nData;Descrição;Forma de pagamento;Valor" + (marcarPago ? ";Pago" : "") + "\n");
+        boolean pedirForma = getResources().getBoolean(R.bool.pedir_forma);
+        StringBuilder csv = new StringBuilder(nomeMes() + "\nData;Descrição;" + (pedirForma ? "Forma de pagamento;" : "")
+                + "Valor" + (marcarPago ? ";Pago" : "") + "\n");
         try (Cursor c = db.getReadableDatabase().rawQuery(
                 "SELECT data, descricao, banco, centavos, pago FROM pagamento WHERE data LIKE ? ORDER BY data, id", filtroMes())) {
             while (c.moveToNext()) {
                 csv.append(Db.dataBr(c.getString(0))).append(';')
-                        .append(c.getString(1).replace(';', ',')).append(';')
-                        .append(c.getString(2).replace(';', ',')).append(';')
-                        .append(Db.paraCampo(c.getLong(3)));
+                        .append(c.getString(1).replace(';', ',')).append(';');
+                if (pedirForma) csv.append(c.getString(2).replace(';', ',')).append(';');
+                csv.append(Db.paraCampo(c.getLong(3)));
                 if (marcarPago) csv.append(c.getInt(4) == 1 ? ";Sim" : ";Não");
                 csv.append('\n');
             }
         }
-        csv.append("Total pago no mês;;;").append(txtTotal.getText());
+        csv.append(pedirForma ? "Total pago no mês;;;" : "Total pago no mês;;").append(txtTotal.getText());
         Intent envio = new Intent(Intent.ACTION_SEND)
                 .setType("text/plain")
                 .putExtra(Intent.EXTRA_SUBJECT, getString(R.string.app_name) + " - " + nomeMes())

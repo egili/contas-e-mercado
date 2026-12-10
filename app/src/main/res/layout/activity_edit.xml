@@ -53,6 +53,7 @@
             android:textSize="22sp" />
 
         <TextView
+            android:id="@+id/rotuloForma"
             style="@style/Rotulo"
             android:text="@string/pergunta_forma" />
 

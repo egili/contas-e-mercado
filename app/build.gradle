@@ -26,6 +26,11 @@ android {
             dimension 'app'
             applicationIdSuffix '.outros'
         }
+        // Contas sem forma de pagamento (tablet/celular com Android 13).
+        simples {
+            dimension 'app'
+            applicationIdSuffix '.simples'
+        }
     }
 }
 

@@ -40,6 +40,7 @@ public class EditActivity extends Activity {
     private CheckBox pago;
     private ArrayAdapter<String> bancos;
     private int bancoAnterior;
+    private boolean pedirForma;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -66,6 +67,11 @@ public class EditActivity extends Activity {
         });
         descricao = findViewById(R.id.descricao);
         banco = findViewById(R.id.banco);
+        pedirForma = getResources().getBoolean(R.bool.pedir_forma);
+        if (!pedirForma) {
+            banco.setVisibility(View.GONE);
+            findViewById(R.id.rotuloForma).setVisibility(View.GONE);
+        }
         botaoData = findViewById(R.id.data);
         pago = findViewById(R.id.pago);
         if (!getResources().getBoolean(R.bool.marcar_pago)) pago.setVisibility(View.GONE);
@@ -188,7 +194,7 @@ public class EditActivity extends Activity {
             descricao.requestFocus();
             return;
         }
-        String nomeBanco = (String) banco.getSelectedItem();
+        String nomeBanco = pedirForma ? (String) banco.getSelectedItem() : "";
         if (OUTRO.equals(nomeBanco)) {
             Toast.makeText(this, "Escolha o banco", Toast.LENGTH_LONG).show();
             return;

@@ -24,6 +24,8 @@
 
     <!-- Mostra a caixinha "Pago" (contas previstas não entram no total). -->
     <bool name="marcar_pago">true</bool>
+    <!-- Pergunta a forma de pagamento/banco. -->
+    <bool name="pedir_forma">true</bool>
 
     <string-array name="formas">
         <item>Nu AP</item>
