@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="principal">#A5D6A7</color>
+    <color name="escura">#66BB6A</color>
+    <color name="texto_botao">#1B3A1E</color>
+
+    <string name="app_name">Tarefas</string>
+</resources>
