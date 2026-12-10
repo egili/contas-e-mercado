@@ -22,6 +22,10 @@ android {
             dimension 'app'
             applicationIdSuffix '.mercado'
         }
+        outros {
+            dimension 'app'
+            applicationIdSuffix '.outros'
+        }
     }
 }
 

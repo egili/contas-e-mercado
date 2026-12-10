@@ -1,12 +1,13 @@
-# Contas e Mercado
+# Contas, Mercado e Outros
 
-Dois apps Android simples para anotar gastos, feitos para quem não tem familiaridade com tecnologia:
+Três apps Android simples para anotar gastos, feitos para quem não tem familiaridade com tecnologia:
 letras e botões grandes, poucas perguntas, tudo separado por mês.
 
 | App | Cor | O que anota | Formas de pagamento |
 |---|---|---|---|
 | **Contas** | Amarelo | Valor, o que pagou, banco, data | Nu AP, Nu eu, Nu Eliseu, PS, Dinheiro |
 | **Mercado** | Azul | Valor, forma de pagamento, data | Ticket, Nu AP, Nu eu, PS, Dinheiro |
+| **Outros** | Roxo pastel | Valor, forma de pagamento, data | Ticket, Nu AP, Nu eu, PS, Dinheiro |
 
 Nos dois dá para adicionar novas opções de pagamento em "+ Outro banco..." / "+ Outra forma...".
 
@@ -19,23 +20,25 @@ Nos dois dá para adicionar novas opções de pagamento em "+ Outro banco..." / 
 - **Enviar o mês** manda a lista do mês em texto (WhatsApp, e-mail...). Serve de cópia, mas o app não lê de volta.
 - No campo de valor, a tecla "." vira "," (o teclado numérico do Samsung não tem vírgula).
 
-Os dados ficam só no aparelho (SQLite). Os dois apps são instalados separadamente e **não compartilham dados**.
+Os dados ficam só no aparelho (SQLite). Os apps são instalados separadamente e **não compartilham dados**.
 
 Requisito: Android 6.0 (API 23) ou mais novo.
 
 ## Estrutura
 
-Um único código gera os dois apps usando *product flavors* do Gradle:
+Um único código gera os três apps usando *product flavors* do Gradle:
 
 ```
 app/src/main/       código e telas comuns (textos e cores padrão = Contas)
 app/src/mercado/    textos, cores e formas de pagamento do Mercado
+app/src/outros/     textos, cores e formas de pagamento do Outros
 ```
 
 | Flavor | applicationId |
 |---|---|
 | `contas` | `br.com.minhascontas` |
 | `mercado` | `br.com.minhascontas.mercado` |
+| `outros` | `br.com.minhascontas.outros` |
 
 Para mudar textos, cores ou a lista de pagamentos de um app, edite o `res/values/textos.xml` correspondente.
 
@@ -54,6 +57,7 @@ Depois:
 
 adb install -r app/build/outputs/apk/contas/debug/app-contas-debug.apk
 adb install -r app/build/outputs/apk/mercado/debug/app-mercado-debug.apk
+adb install -r app/build/outputs/apk/outros/debug/app-outros-debug.apk
 ```
 
 `install -r` atualiza o app mantendo os dados anotados.

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="principal">#D1B3E8</color>
+    <color name="escura">#9C6FC4</color>
+    <color name="texto_botao">#3E1F5C</color>
+
+    <string name="app_name">Outros</string>
+    <string name="total_mes">Total de outros gastos no mês</string>
+    <string name="anotar">+  ANOTAR GASTO</string>
+    <string name="vazio">Nenhum gasto anotado neste mês</string>
+    <string name="por_forma">Total por pagamento</string>
+    <string name="pergunta_forma">Como pagou?</string>
+    <string name="outra_forma">+ Outra forma...</string>
+    <string name="nome_forma">Nome da forma de pagamento</string>
+    <string name="titulo_novo">Anotar outro gasto</string>
+    <string name="titulo_editar">Alterar gasto</string>
+    <string name="salvo">Gasto anotado!</string>
+    <string name="apagado">Gasto apagado</string>
+    <string name="apagar">Apagar este gasto</string>
+    <string name="pergunta_apagar">Apagar este gasto?</string>
+    <string name="descricao_fixa">Outros</string>
+
+    <!-- Mostra a caixinha "Pago" (contas previstas não entram no total). -->
+    <bool name="marcar_pago">false</bool>
+
+    <string-array name="formas">
+        <item>Ticket</item>
+        <item>Nu AP</item>
+        <item>Nu eu</item>
+        <item>PS</item>
+        <item>Dinheiro</item>
+    </string-array>
+</resources>
