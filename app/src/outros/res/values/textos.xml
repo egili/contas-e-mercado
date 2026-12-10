@@ -18,7 +18,8 @@
     <string name="apagado">Gasto apagado</string>
     <string name="apagar">Apagar este gasto</string>
     <string name="pergunta_apagar">Apagar este gasto?</string>
-    <string name="descricao_fixa">Outros</string>
+    <string name="descricao_fixa"></string>
+    <string name="exemplo_descricao">Ex: Farmácia, presente</string>
 
     <!-- Mostra a caixinha "Pago" (contas previstas não entram no total). -->
     <bool name="marcar_pago">false</bool>

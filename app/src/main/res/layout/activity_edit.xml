@@ -48,7 +48,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:completionThreshold="1"
-            android:hint="Ex: Conta de luz"
+            android:hint="@string/exemplo_descricao"
             android:inputType="textCapSentences"
             android:textSize="22sp" />
 
