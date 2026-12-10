@@ -58,10 +58,19 @@
             android:id="@+id/texto"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Escreva a nova tarefa"
+            android:hint="@string/dica"
             android:imeOptions="actionDone"
             android:inputType="textCapSentences"
             android:textSize="22sp" />
+
+        <Button
+            android:id="@+id/data"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginTop="8dp"
+            android:textAllCaps="false"
+            android:textSize="20sp"
+            android:visibility="gone" />
 
         <Button
             android:id="@+id/adicionar"
@@ -69,7 +78,7 @@
             android:layout_height="72dp"
             android:layout_marginTop="8dp"
             android:backgroundTint="@color/principal"
-            android:text="+  ADICIONAR TAREFA"
+            android:text="@string/adicionar"
             android:textColor="@color/texto_botao"
             android:textSize="22sp"
             android:textStyle="bold" />

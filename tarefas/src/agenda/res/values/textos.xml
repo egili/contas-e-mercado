@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="principal">#EF9A9A</color>
+    <color name="escura">#E57373</color>
+    <color name="texto_botao">#5D1A1A</color>
+
+    <string name="app_name">Agenda Médica</string>
+    <string name="coluna_aberta">A fazer</string>
+    <string name="coluna_feita">Realizados</string>
+    <string name="dica">Consulta ou exame. Ex: Cardiologista</string>
+    <string name="erro_vazio">Escreva a consulta ou exame. Ex: Cardiologista</string>
+    <string name="adicionar">+  ADICIONAR CONSULTA/EXAME</string>
+    <string name="adicionada">Consulta/exame adicionado!</string>
+    <string name="vazio_aberta">Nenhuma consulta ou exame a fazer</string>
+    <string name="vazio_feita">Nenhuma consulta ou exame realizado</string>
+    <string name="movida_feita">Movido para Realizados</string>
+    <string name="movida_aberta">Voltou para A fazer</string>
+    <string name="alterar">Alterar consulta/exame</string>
+    <string name="pergunta_apagar">Apagar esta consulta/exame?</string>
+    <string name="apagada">Consulta/exame apagado</string>
+    <string name="apagar">Apagar consulta/exame</string>
+    <bool name="pedir_data">true</bool>
+
+    <plurals name="contagem_aberta">
+        <item quantity="one">%d consulta/exame a fazer</item>
+        <item quantity="other">%d consultas/exames a fazer</item>
+    </plurals>
+    <plurals name="contagem_feita">
+        <item quantity="one">%d consulta/exame realizado</item>
+        <item quantity="other">%d consultas/exames realizados</item>
+    </plurals>
+    <plurals name="lembrete">
+        <item quantity="one">Você tem %d consulta/exame a fazer</item>
+        <item quantity="other">Você tem %d consultas/exames a fazer</item>
+    </plurals>
+</resources>

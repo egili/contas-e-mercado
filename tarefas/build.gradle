@@ -13,6 +13,16 @@ android {
         versionCode 1
         versionName '1.0'
     }
+
+    // Cada flavor é um app separado, com seus próprios dados.
+    flavorDimensions 'app'
+    productFlavors {
+        tarefas { dimension 'app' }
+        agenda {
+            dimension 'app'
+            applicationIdSuffix '.agenda'
+        }
+    }
 }
 
 dependencies {

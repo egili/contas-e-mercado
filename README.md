@@ -10,9 +10,12 @@ letras e botões grandes, poucas perguntas, tudo separado por mês.
 | **Outros** | Roxo pastel | Valor, o que comprou, forma de pagamento, data | Ticket, Nu AP, Nu eu, PS, Dinheiro |
 | **Contas (simples)** | Amarelo | Valor, o que pagou, data, pago/não pago (sem forma de pagamento) | — |
 
-Além desses, o módulo `tarefas/` gera o app **Tarefas** (verde pastel, `br.com.minhastarefas`): uma lista de tarefas
-com duas colunas, **Pendentes** e **Resolvidos** (setas ◀ ▶), caixinha para marcar como feita, lixeira para apagar e
-um lembrete diário às 9h: "Você tem X tarefas pendentes".
+Além desses, o módulo `tarefas/` gera mais dois apps (flavors `tarefas` e `agenda`):
+
+- **Tarefas** (verde pastel, `br.com.minhastarefas`): lista com duas colunas, **Pendentes** e **Resolvidos** (setas ◀ ▶),
+  caixinha para marcar como feita, lixeira para apagar e lembrete diário às 9h: "Você tem X tarefas pendentes".
+- **Agenda Médica** (vermelho pastel, `br.com.minhastarefas.agenda`): o mesmo, para consultas e exames, com colunas
+  **A fazer** e **Realizados** e data de realização. Além do lembrete diário, avisa na véspera: "Amanhã: Cardiologista".
 
 Nos dois dá para adicionar novas opções de pagamento em "+ Outro banco..." / "+ Outra forma...".
 
@@ -60,12 +63,13 @@ sdk.dir=/caminho/para/Android/Sdk
 Depois:
 
 ```bash
-./gradlew testContasDebugUnitTest :tarefas:testDebugUnitTest assembleDebug
+./gradlew testContasDebugUnitTest :tarefas:testTarefasDebugUnitTest assembleDebug
 
 adb install -r app/build/outputs/apk/contas/debug/app-contas-debug.apk
 adb install -r app/build/outputs/apk/mercado/debug/app-mercado-debug.apk
 adb install -r app/build/outputs/apk/outros/debug/app-outros-debug.apk
-adb install -r tarefas/build/outputs/apk/debug/tarefas-debug.apk
+adb install -r tarefas/build/outputs/apk/tarefas/debug/tarefas-tarefas-debug.apk
+adb install -r tarefas/build/outputs/apk/agenda/debug/tarefas-agenda-debug.apk
 ```
 
 `install -r` atualiza o app mantendo os dados anotados.

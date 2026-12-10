@@ -5,4 +5,33 @@
     <color name="texto_botao">#1B3A1E</color>
 
     <string name="app_name">Tarefas</string>
+    <string name="coluna_aberta">Pendentes</string>
+    <string name="coluna_feita">Resolvidos</string>
+    <string name="dica">Escreva a nova tarefa</string>
+    <string name="erro_vazio">Escreva a tarefa. Ex: Pagar a luz</string>
+    <string name="adicionar">+  ADICIONAR TAREFA</string>
+    <string name="adicionada">Tarefa adicionada!</string>
+    <string name="vazio_aberta">Nenhuma tarefa pendente</string>
+    <string name="vazio_feita">Nenhuma tarefa resolvida</string>
+    <string name="movida_feita">Movida para Resolvidos</string>
+    <string name="movida_aberta">Voltou para Pendentes</string>
+    <string name="alterar">Alterar tarefa</string>
+    <string name="pergunta_apagar">Apagar esta tarefa?</string>
+    <string name="apagada">Tarefa apagada</string>
+    <string name="apagar">Apagar tarefa</string>
+    <!-- Pede a data de realização e avisa na véspera. -->
+    <bool name="pedir_data">false</bool>
+
+    <plurals name="contagem_aberta">
+        <item quantity="one">%d tarefa pendente</item>
+        <item quantity="other">%d tarefas pendentes</item>
+    </plurals>
+    <plurals name="contagem_feita">
+        <item quantity="one">%d tarefa resolvida</item>
+        <item quantity="other">%d tarefas resolvidas</item>
+    </plurals>
+    <plurals name="lembrete">
+        <item quantity="one">Você tem %d tarefa pendente</item>
+        <item quantity="other">Você tem %d tarefas pendentes</item>
+    </plurals>
 </resources>

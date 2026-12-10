@@ -8,12 +8,13 @@ import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.database.Cursor;
 import android.database.DatabaseUtils;
 import android.os.Build;
 
 import java.util.Calendar;
 
-/** Lembrete diário: "Você tem X tarefas pendentes". */
+/** Lembrete diário ("Você tem X tarefas pendentes") e, na Agenda Médica, aviso na véspera de cada item. */
 public class Lembrete extends BroadcastReceiver {
     static final int HORA = 9;
     private static final String CANAL = "lembrete";
@@ -32,20 +33,24 @@ public class Lembrete extends BroadcastReceiver {
                 .setWindow(AlarmManager.RTC_WAKEUP, quando.getTimeInMillis(), 30 * 60 * 1000L, pi);
     }
 
-    static String texto(long n) {
-        return n == 1 ? "Você tem 1 tarefa pendente" : "Você tem " + n + " tarefas pendentes";
-    }
-
     @Override
     public void onReceive(Context context, Intent intent) {
         agendar(context);
         if (Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction())) return;
-        long n;
+        Calendar amanha = Calendar.getInstance();
+        amanha.add(Calendar.DAY_OF_MONTH, 1);
         try (MainActivity.Banco db = new MainActivity.Banco(context)) {
-            n = DatabaseUtils.longForQuery(db.getReadableDatabase(), "SELECT COUNT(*) FROM tarefa WHERE feita = 0", null);
+            int n = (int) DatabaseUtils.longForQuery(db.getReadableDatabase(), "SELECT COUNT(*) FROM tarefa WHERE feita = 0", null);
+            if (n > 0) avisar(context, 1, MainActivity.plural(context, R.plurals.lembrete, n));
+            try (Cursor c = db.getReadableDatabase().rawQuery("SELECT id, descricao FROM tarefa WHERE feita = 0 AND data = ?",
+                    new String[]{MainActivity.iso(amanha)})) {
+                // Um aviso por item, com id próprio para não substituir os outros.
+                while (c.moveToNext()) avisar(context, 1000 + c.getInt(0), "Amanhã: " + c.getString(1));
+            }
         }
-        if (n == 0) return;
+    }
 
+    private static void avisar(Context context, int id, String texto) {
         NotificationManager nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
         Notification.Builder b;
         if (Build.VERSION.SDK_INT >= 26) {
@@ -56,9 +61,9 @@ public class Lembrete extends BroadcastReceiver {
         }
         PendingIntent abrir = PendingIntent.getActivity(context, 0, new Intent(context, MainActivity.class),
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        nm.notify(1, b.setSmallIcon(R.drawable.ic_notificacao)
-                .setContentTitle("Tarefas")
-                .setContentText(texto(n))
+        nm.notify(id, b.setSmallIcon(R.drawable.ic_notificacao)
+                .setContentTitle(context.getString(R.string.app_name))
+                .setContentText(texto)
                 .setContentIntent(abrir)
                 .setAutoCancel(true)
                 .build());
