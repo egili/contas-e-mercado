@@ -41,7 +41,10 @@ public class MainActivity extends Activity {
             String nome = c.getColumnName(coluna);
             if (nome.equals("data")) {
                 String banco = c.getString(c.getColumnIndexOrThrow("banco"));
-                ((TextView) view).setText(Db.dataBr(c.getString(coluna)) + (banco.isEmpty() ? "" : "  •  " + banco));
+                String quem = c.getString(c.getColumnIndexOrThrow("quem"));
+                ((TextView) view).setText(Db.dataBr(c.getString(coluna))
+                        + (quem.isEmpty() ? "" : "  •  " + quem)
+                        + (banco.isEmpty() ? "" : "  •  " + banco));
                 return true;
             }
             if (nome.equals("centavos")) {
@@ -122,7 +125,7 @@ public class MainActivity extends Activity {
     private void carregar() {
         txtMes.setText(nomeMes());
         adapter.changeCursor(db.getReadableDatabase().rawQuery(
-                "SELECT id AS _id, descricao, data, banco, centavos, pago FROM pagamento"
+                "SELECT id AS _id, descricao, data, banco, quem, centavos, pago FROM pagamento"
                         + " WHERE data LIKE ? ORDER BY data DESC, id DESC", filtroMes()));
         txtTotal.setText(Db.reais(DatabaseUtils.longForQuery(db.getReadableDatabase(),
                 "SELECT COALESCE(SUM(centavos), 0) FROM pagamento WHERE pago = 1 AND data LIKE ?", filtroMes())));
@@ -131,7 +134,7 @@ public class MainActivity extends Activity {
     private void mostrarPorBanco() {
         StringBuilder texto = new StringBuilder();
         try (Cursor c = db.getReadableDatabase().rawQuery(
-                "SELECT banco, SUM(centavos) FROM pagamento WHERE pago = 1 AND data LIKE ? GROUP BY banco ORDER BY 2 DESC", filtroMes())) {
+                "SELECT banco, SUM(centavos) FROM pagamento WHERE pago = 1 AND banco <> '' AND data LIKE ? GROUP BY banco ORDER BY 2 DESC", filtroMes())) {
             while (c.moveToNext()) {
                 texto.append(c.getString(0)).append(":  ").append(Db.reais(c.getLong(1))).append("\n\n");
             }
@@ -147,20 +150,24 @@ public class MainActivity extends Activity {
     private void enviarCopia() {
         boolean marcarPago = getResources().getBoolean(R.bool.marcar_pago);
         boolean pedirForma = getResources().getBoolean(R.bool.pedir_forma);
-        StringBuilder csv = new StringBuilder(nomeMes() + "\nData;Descrição;" + (pedirForma ? "Forma de pagamento;" : "")
-                + "Valor" + (marcarPago ? ";Pago" : "") + "\n");
+        boolean pedirQuem = getResources().getBoolean(R.bool.pedir_quem);
+        StringBuilder csv = new StringBuilder(nomeMes() + "\nData;Descrição;" + (pedirQuem ? "Quem comprou;" : "")
+                + (pedirForma ? "Forma de pagamento;" : "") + "Valor" + (marcarPago ? ";Pago" : "") + "\n");
         try (Cursor c = db.getReadableDatabase().rawQuery(
-                "SELECT data, descricao, banco, centavos, pago FROM pagamento WHERE data LIKE ? ORDER BY data, id", filtroMes())) {
+                "SELECT data, descricao, banco, quem, centavos, pago FROM pagamento WHERE data LIKE ? ORDER BY data, id", filtroMes())) {
             while (c.moveToNext()) {
                 csv.append(Db.dataBr(c.getString(0))).append(';')
                         .append(c.getString(1).replace(';', ',')).append(';');
+                if (pedirQuem) csv.append(c.getString(3).replace(';', ',')).append(';');
                 if (pedirForma) csv.append(c.getString(2).replace(';', ',')).append(';');
-                csv.append(Db.paraCampo(c.getLong(3)));
-                if (marcarPago) csv.append(c.getInt(4) == 1 ? ";Sim" : ";Não");
+                csv.append(Db.paraCampo(c.getLong(4)));
+                if (marcarPago) csv.append(c.getInt(5) == 1 ? ";Sim" : ";Não");
                 csv.append('\n');
             }
         }
-        csv.append(pedirForma ? "Total pago no mês;;;" : "Total pago no mês;;").append(txtTotal.getText());
+        StringBuilder total = new StringBuilder("Total pago no mês");
+        for (int i = 0; i < 2 + (pedirQuem ? 1 : 0) + (pedirForma ? 1 : 0); i++) total.append(';');
+        csv.append(total).append(txtTotal.getText());
         Intent envio = new Intent(Intent.ACTION_SEND)
                 .setType("text/plain")
                 .putExtra(Intent.EXTRA_SUBJECT, getString(R.string.app_name) + " - " + nomeMes())

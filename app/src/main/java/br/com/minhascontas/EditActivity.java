@@ -35,12 +35,15 @@ public class EditActivity extends Activity {
     private long id;
     private EditText valor;
     private AutoCompleteTextView descricao;
+    private AutoCompleteTextView quem;
     private Spinner banco;
     private Button botaoData;
     private CheckBox pago;
     private ArrayAdapter<String> bancos;
     private int bancoAnterior;
     private boolean pedirForma;
+    private boolean pedirQuem;
+    private String formaNenhuma;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -72,6 +75,15 @@ public class EditActivity extends Activity {
             banco.setVisibility(View.GONE);
             findViewById(R.id.rotuloForma).setVisibility(View.GONE);
         }
+        pedirQuem = getResources().getBoolean(R.bool.pedir_quem);
+        quem = findViewById(R.id.quem);
+        if (pedirQuem) {
+            quem.setAdapter(new ArrayAdapter<>(this, R.layout.item_lista,
+                    lista("SELECT DISTINCT quem FROM pagamento WHERE quem <> '' ORDER BY quem")));
+        } else {
+            quem.setVisibility(View.GONE);
+            findViewById(R.id.rotuloQuem).setVisibility(View.GONE);
+        }
         botaoData = findViewById(R.id.data);
         pago = findViewById(R.id.pago);
         if (!getResources().getBoolean(R.bool.marcar_pago)) pago.setVisibility(View.GONE);
@@ -87,10 +99,12 @@ public class EditActivity extends Activity {
                 lista("SELECT DISTINCT descricao FROM pagamento ORDER BY descricao")));
 
         List<String> nomes = new ArrayList<>(Arrays.asList(getResources().getStringArray(R.array.formas)));
+        formaNenhuma = getString(R.string.forma_nenhuma);
+        if (!formaNenhuma.isEmpty()) nomes.add(0, formaNenhuma);
         for (String b : lista("SELECT DISTINCT banco FROM pagamento ORDER BY banco")) {
-            if (!nomes.contains(b)) nomes.add(b);
+            if (!b.isEmpty() && !nomes.contains(b)) nomes.add(b);
         }
-        nomes.add(OUTRO);
+        if (!OUTRO.isEmpty()) nomes.add(OUTRO);
         bancos = new ArrayAdapter<>(this, R.layout.item_lista, nomes);
         banco.setAdapter(bancos);
         banco.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
@@ -109,7 +123,7 @@ public class EditActivity extends Activity {
         if (id != 0) {
             setTitle(R.string.titulo_editar);
             try (Cursor c = db.getReadableDatabase().rawQuery(
-                    "SELECT data, descricao, banco, centavos, pago FROM pagamento WHERE id = ?", new String[]{String.valueOf(id)})) {
+                    "SELECT data, descricao, banco, centavos, pago, quem FROM pagamento WHERE id = ?", new String[]{String.valueOf(id)})) {
                 if (c.moveToFirst()) {
                     String iso = c.getString(0);
                     data.set(Integer.parseInt(iso.substring(0, 4)), Integer.parseInt(iso.substring(5, 7)) - 1,
@@ -118,6 +132,7 @@ public class EditActivity extends Activity {
                     bancoInicial = c.getString(2);
                     valor.setText(Db.paraCampo(c.getLong(3)));
                     pago.setChecked(c.getInt(4) == 1);
+                    quem.setText(c.getString(5), false);
                 }
             }
             View apagar = findViewById(R.id.apagar);
@@ -128,7 +143,11 @@ public class EditActivity extends Activity {
             List<String> ultimo = lista("SELECT banco FROM pagamento ORDER BY id DESC LIMIT 1");
             if (!ultimo.isEmpty()) bancoInicial = ultimo.get(0);
         }
-        if (bancoInicial != null) banco.setSelection(bancos.getPosition(bancoInicial));
+        if (bancoInicial != null) {
+            int posicao = bancos.getPosition(bancoInicial);
+            if (posicao < 0 && bancoInicial.isEmpty() && !formaNenhuma.isEmpty()) posicao = 0;
+            if (posicao >= 0) banco.setSelection(posicao);
+        }
 
         mostrarData();
         botaoData.setOnClickListener(v -> new DatePickerDialog(this, (picker, ano, mes, dia) -> {
@@ -184,21 +203,28 @@ public class EditActivity extends Activity {
     private void salvar() {
         long centavos = Db.centavos(valor.getText().toString());
         if (centavos <= 0) {
-            valor.setError("Escreva quanto pagou. Ex: 45,90");
+            valor.setError(getString(R.string.erro_valor));
             valor.requestFocus();
             return;
         }
         String desc = descricao.getText().toString().trim();
         if (desc.isEmpty()) {
-            descricao.setError("Escreva o que pagou. Ex: Conta de luz");
+            descricao.setError(getString(R.string.erro_descricao));
             descricao.requestFocus();
             return;
         }
+        String comprador = pedirQuem ? quem.getText().toString().trim() : "";
+        if (pedirQuem && comprador.isEmpty()) {
+            quem.setError(getString(R.string.erro_quem));
+            quem.requestFocus();
+            return;
+        }
         String nomeBanco = pedirForma ? (String) banco.getSelectedItem() : "";
-        if (OUTRO.equals(nomeBanco)) {
+        if (!OUTRO.isEmpty() && OUTRO.equals(nomeBanco)) {
             Toast.makeText(this, "Escolha o banco", Toast.LENGTH_LONG).show();
             return;
         }
+        if (nomeBanco.equals(formaNenhuma)) nomeBanco = "";
         String iso = String.format(Locale.US, "%04d-%02d-%02d",
                 data.get(Calendar.YEAR), data.get(Calendar.MONTH) + 1, data.get(Calendar.DAY_OF_MONTH));
 
@@ -208,6 +234,7 @@ public class EditActivity extends Activity {
         v.put("banco", nomeBanco);
         v.put("centavos", centavos);
         v.put("pago", pago.isChecked() ? 1 : 0);
+        v.put("quem", comprador);
         if (id == 0) db.getWritableDatabase().insertOrThrow("pagamento", null, v);
         else db.getWritableDatabase().update("pagamento", v, "id = ?", new String[]{String.valueOf(id)});
 

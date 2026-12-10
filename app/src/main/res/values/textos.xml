@@ -22,10 +22,23 @@
     <string name="descricao_fixa"></string>
     <string name="exemplo_descricao">Ex: Conta de luz</string>
 
+    <string name="rotulo_valor">Quanto pagou?</string>
+    <string name="rotulo_descricao">O que pagou?</string>
+    <string name="rotulo_data">Quando pagou? (toque para mudar)</string>
+    <string name="erro_valor">Escreva quanto pagou. Ex: 45,90</string>
+    <string name="erro_descricao">Escreva o que pagou. Ex: Conta de luz</string>
+    <string name="rotulo_quem">Quem comprou?</string>
+    <string name="exemplo_quem">Ex: Maria</string>
+    <string name="erro_quem">Escreva quem comprou. Ex: Maria</string>
+    <!-- Item do spinner para "sem tipo de pagamento"; vazio = opção não aparece. -->
+    <string name="forma_nenhuma"></string>
+
     <!-- Mostra a caixinha "Pago" (contas previstas não entram no total). -->
     <bool name="marcar_pago">true</bool>
     <!-- Pergunta a forma de pagamento/banco. -->
     <bool name="pedir_forma">true</bool>
+    <!-- Pergunta quem comprou (Vendas). -->
+    <bool name="pedir_quem">false</bool>
 
     <string-array name="formas">
         <item>Nu AP</item>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="principal">#F48FB1</color>
+    <color name="escura">#EC407A</color>
+    <color name="texto_botao">#4A0E24</color>
+
+    <string name="app_name">Vendas</string>
+    <string name="total_mes">Total vendido no mês</string>
+    <string name="anotar">+  ANOTAR VENDA</string>
+    <string name="vazio">Nenhuma venda anotada neste mês</string>
+    <string name="por_forma">Total por pagamento</string>
+    <string name="pergunta_forma">Como recebeu? (pode deixar em branco)</string>
+    <string name="outra_forma"></string>
+    <string name="nome_forma">Nome da forma de pagamento</string>
+    <string name="titulo_novo">Anotar venda</string>
+    <string name="titulo_editar">Alterar venda</string>
+    <string name="salvo">Venda anotada!</string>
+    <string name="apagado">Venda apagada</string>
+    <string name="apagar">Apagar esta venda</string>
+    <string name="pergunta_apagar">Apagar esta venda?</string>
+    <string name="descricao_fixa"></string>
+    <string name="exemplo_descricao">Ex: Bolo de aniversário</string>
+
+    <string name="rotulo_valor">Quanto recebeu?</string>
+    <string name="rotulo_descricao">O que comprou?</string>
+    <string name="rotulo_data">Quando foi a venda? (toque para mudar)</string>
+    <string name="erro_valor">Escreva quanto recebeu. Ex: 45,90</string>
+    <string name="erro_descricao">Escreva o que comprou. Ex: Bolo</string>
+    <string name="rotulo_quem">Quem comprou?</string>
+    <string name="exemplo_quem">Ex: Maria</string>
+    <string name="erro_quem">Escreva quem comprou. Ex: Maria</string>
+    <string name="forma_nenhuma">Não anotar</string>
+
+    <!-- A venda pode estar paga ou não; só as pagas entram no total. -->
+    <bool name="marcar_pago">true</bool>
+    <bool name="pedir_forma">true</bool>
+    <bool name="pedir_quem">true</bool>
+
+    <string-array name="formas">
+        <item>Dinheiro</item>
+        <item>Pix</item>
+    </string-array>
+</resources>
