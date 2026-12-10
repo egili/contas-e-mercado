@@ -30,7 +30,6 @@ import java.util.Locale;
 
 public class MainActivity extends Activity {
     static final Locale BR = new Locale("pt", "BR");
-    private static final String SEM_DATA = "Escolher a data (toque aqui)";
     private static final String SEM_HORA = "Hora (opcional, toque aqui)";
 
     private Banco db;
@@ -42,6 +41,7 @@ public class MainActivity extends Activity {
     private Button botaoData;
     private Button botaoHora;
     private boolean pedirData;
+    private boolean dataObrigatoria;
     /** Data escolhida para o novo item (yyyy-MM-dd), ou "" se ainda não escolheu. */
     private String dataNova = "";
     /** Hora escolhida para o novo item (HH:mm), ou "" se não tiver. */
@@ -55,6 +55,7 @@ public class MainActivity extends Activity {
         setContentView(R.layout.activity_main);
         db = new Banco(this);
         pedirData = getResources().getBoolean(R.bool.pedir_data);
+        dataObrigatoria = getResources().getBoolean(R.bool.data_obrigatoria);
         txtColuna = findViewById(R.id.coluna);
         txtContagem = findViewById(R.id.contagem);
         txtVazio = findViewById(R.id.vazio);
@@ -62,10 +63,10 @@ public class MainActivity extends Activity {
         botaoData = findViewById(R.id.data);
         if (pedirData) {
             botaoData.setVisibility(View.VISIBLE);
-            botaoData.setText(SEM_DATA);
+            botaoData.setText(R.string.dica_data);
             botaoData.setOnClickListener(v -> escolherData(dataNova, iso -> {
                 dataNova = iso;
-                botaoData.setText(dataTexto(iso, Calendar.getInstance()));
+                botaoData.setText(textoData(iso));
             }));
             botaoHora = findViewById(R.id.hora);
             botaoHora.setVisibility(View.VISIBLE);
@@ -163,10 +164,17 @@ public class MainActivity extends Activity {
         if (!atual.isEmpty()) {
             c.set(Integer.parseInt(atual.substring(0, 4)), Integer.parseInt(atual.substring(5, 7)) - 1, Integer.parseInt(atual.substring(8, 10)));
         }
-        new DatePickerDialog(this, (picker, ano, mes, dia) -> {
+        DatePickerDialog d = new DatePickerDialog(this, (picker, ano, mes, dia) -> {
             c.set(ano, mes, dia);
             ao.data(iso(c));
-        }, c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH)).show();
+        }, c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH));
+        // Data opcional: "Sem data" limpa a data escolhida.
+        if (!dataObrigatoria) d.setButton(DatePickerDialog.BUTTON_NEUTRAL, "Sem data", (x, w) -> ao.data(""));
+        d.show();
+    }
+
+    private String textoData(String iso) {
+        return iso.isEmpty() ? getString(R.string.dica_data) : dataTexto(iso, Calendar.getInstance());
     }
 
     /** Relógio de 24 h; "Sem hora" apaga a hora escolhida. */
@@ -209,7 +217,7 @@ public class MainActivity extends Activity {
             texto.requestFocus();
             return;
         }
-        if (pedirData && dataNova.isEmpty()) {
+        if (pedirData && dataObrigatoria && dataNova.isEmpty()) {
             Toast.makeText(this, "Escolha a data", Toast.LENGTH_LONG).show();
             botaoData.performClick();
             return;
@@ -223,7 +231,7 @@ public class MainActivity extends Activity {
         if (pedirData) {
             dataNova = "";
             horaNova = "";
-            botaoData.setText(SEM_DATA);
+            botaoData.setText(R.string.dica_data);
             botaoHora.setText(SEM_HORA);
         }
         ((InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(texto.getWindowToken(), 0);
@@ -257,10 +265,10 @@ public class MainActivity extends Activity {
             Button botao = new Button(this);
             botao.setAllCaps(false);
             botao.setTextSize(20);
-            botao.setText(data[0].isEmpty() ? SEM_DATA : dataTexto(data[0], Calendar.getInstance()));
+            botao.setText(textoData(data[0]));
             botao.setOnClickListener(v -> escolherData(data[0], iso -> {
                 data[0] = iso;
-                botao.setText(dataTexto(iso, Calendar.getInstance()));
+                botao.setText(textoData(iso));
             }));
             campos.addView(botao);
             Button botaoH = new Button(this);

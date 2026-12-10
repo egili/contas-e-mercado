@@ -21,6 +21,9 @@
     <string name="apagar">Apagar tarefa</string>
     <!-- Pede a data de realização e avisa na véspera. -->
     <bool name="pedir_data">false</bool>
+    <!-- Se falso, a pessoa pode salvar sem data. -->
+    <bool name="data_obrigatoria">true</bool>
+    <string name="dica_data">Escolher a data (toque aqui)</string>
 
     <plurals name="contagem_aberta">
         <item quantity="one">%d tarefa pendente</item>

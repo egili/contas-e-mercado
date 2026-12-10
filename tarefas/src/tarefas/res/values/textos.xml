@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A data existe, mas a tarefa pode ficar sem data. -->
+    <bool name="pedir_data">true</bool>
+    <bool name="data_obrigatoria">false</bool>
+    <string name="dica_data">Data (opcional, toque aqui)</string>
+</resources>
