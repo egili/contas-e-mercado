@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            style="@style/Rotulo"
+            android:layout_marginTop="0dp"
+            android:text="Data da compra (toque para mudar)" />
+
+        <Button
+            android:id="@+id/data"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:textAllCaps="false"
+            android:textSize="20sp" />
+
+        <TextView
+            android:id="@+id/rotuloQuem"
+            style="@style/Rotulo"
+            android:text="Nome do cliente" />
+
+        <AutoCompleteTextView
+            android:id="@+id/quem"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:completionThreshold="1"
+            android:hint="@string/exemplo_quem"
+            android:inputType="textCapWords"
+            android:textSize="22sp" />
+
+        <TextView
+            style="@style/Rotulo"
+            android:text="Produtos e valores" />
+
+        <LinearLayout
+            android:id="@+id/produtos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <Button
+            android:id="@+id/adicionar"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="+ Adicionar produto"
+            android:textAllCaps="false"
+            android:textSize="18sp" />
+
+        <TextView
+            style="@style/Rotulo"
+            android:text="Total da compra" />
+
+        <TextView
+            android:id="@+id/total"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#222222"
+            android:textSize="32sp"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/Rotulo"
+            android:layout_marginTop="32dp"
+            android:background="@color/principal"
+            android:padding="8dp"
+            android:text="Pagamento"
+            android:textSize="22sp" />
+
+        <CheckBox
+            android:id="@+id/pago"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:buttonTint="@color/caixa_pago"
+            android:checked="true"
+            android:minHeight="56dp"
+            android:text="Já foi pago"
+            android:textColor="#222222"
+            android:textSize="20sp" />
+
+        <TextView
+            android:id="@+id/rotuloDataPagamento"
+            style="@style/Rotulo"
+            android:text="Data do pagamento (toque para mudar)" />
+
+        <Button
+            android:id="@+id/dataPagamento"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:textAllCaps="false"
+            android:textSize="20sp" />
+
+        <TextView
+            android:id="@+id/rotuloForma"
+            style="@style/Rotulo"
+            android:text="Forma de pagamento" />
+
+        <Spinner
+            android:id="@+id/banco"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp" />
+
+        <Button
+            android:id="@+id/salvar"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:layout_marginTop="32dp"
+            android:backgroundTint="@color/principal"
+            android:text="SALVAR"
+            android:textColor="@color/texto_botao"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/apagar"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="#C62828"
+            android:text="@string/apagar"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>

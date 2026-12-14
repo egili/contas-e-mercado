@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <bool name="pedir_forma">false</bool>
+
+    <string name="rotulo_descricao">Descrição</string>
+    <string name="rotulo_valor">Valor a pagar</string>
+    <string name="rotulo_data">Data de vencimento (toque para mudar)</string>
+    <string name="erro_valor">Escreva o valor a pagar. Ex: 45,90</string>
+    <string name="erro_descricao">Escreva a descrição. Ex: Conta de luz</string>
 </resources>

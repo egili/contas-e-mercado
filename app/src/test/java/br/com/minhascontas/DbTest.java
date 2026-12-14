@@ -18,6 +18,12 @@ public class DbTest {
     }
 
     @Test
+    public void somar() {
+        assertEquals(3000, Db.somar(java.util.Arrays.asList("10", "10,00", "10.00")));
+        assertEquals(1050, Db.somar(java.util.Arrays.asList("10,50", "", "abc")));
+    }
+
+    @Test
     public void formatos() {
         assertEquals("45,90", Db.paraCampo(4590));
         assertEquals("07/12/2026", Db.dataBr("2026-12-07"));

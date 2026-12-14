@@ -10,7 +10,7 @@
     <string name="vazio">Nenhuma venda anotada neste mês</string>
     <string name="por_forma">Total por pagamento</string>
     <string name="pergunta_forma">Como recebeu? (pode deixar em branco)</string>
-    <string name="outra_forma"></string>
+    <string name="outra_forma">+ Outra forma...</string>
     <string name="nome_forma">Nome da forma de pagamento</string>
     <string name="titulo_novo">Anotar venda</string>
     <string name="titulo_editar">Alterar venda</string>
@@ -35,6 +35,7 @@
     <bool name="marcar_pago">true</bool>
     <bool name="pedir_forma">true</bool>
     <bool name="pedir_quem">true</bool>
+    <bool name="venda">true</bool>
 
     <string-array name="formas">
         <item>Dinheiro</item>

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Contas (simples): descrição, valor a pagar, vencimento e data do pagamento. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/rotuloDescricao"
+            style="@style/Rotulo"
+            android:layout_marginTop="0dp"
+            android:text="@string/rotulo_descricao" />
+
+        <AutoCompleteTextView
+            android:id="@+id/descricao"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:completionThreshold="1"
+            android:hint="@string/exemplo_descricao"
+            android:inputType="textCapSentences"
+            android:textSize="22sp" />
+
+        <TextView
+            style="@style/Rotulo"
+            android:text="@string/rotulo_valor" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="R$"
+                android:textColor="#222222"
+                android:textSize="32sp" />
+
+            <EditText
+                android:id="@+id/valor"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:digits="0123456789,."
+                android:hint="0,00"
+                android:inputType="numberDecimal"
+                android:textSize="32sp" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/Rotulo"
+            android:text="@string/rotulo_data" />
+
+        <Button
+            android:id="@+id/data"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:textAllCaps="false"
+            android:textSize="20sp" />
+
+        <CheckBox
+            android:id="@+id/pago"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:buttonTint="@color/caixa_pago"
+            android:checked="true"
+            android:minHeight="56dp"
+            android:text="Já foi pago"
+            android:textColor="#222222"
+            android:textSize="20sp" />
+
+        <TextView
+            android:id="@+id/rotuloDataPagamento"
+            style="@style/Rotulo"
+            android:text="Data do pagamento (toque para mudar)" />
+
+        <Button
+            android:id="@+id/dataPagamento"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:textAllCaps="false"
+            android:textSize="20sp" />
+
+        <!-- Não usados neste app, mas a tela procura por eles. -->
+        <TextView
+            android:id="@+id/rotuloQuem"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
+
+        <AutoCompleteTextView
+            android:id="@+id/quem"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/rotuloForma"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
+
+        <Spinner
+            android:id="@+id/banco"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/salvar"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:layout_marginTop="32dp"
+            android:backgroundTint="@color/principal"
+            android:text="SALVAR"
+            android:textColor="@color/texto_botao"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/apagar"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="#C62828"
+            android:text="@string/apagar"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>

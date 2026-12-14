@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical">
+
+    <!-- saveEnabled=false: as linhas repetem os mesmos ids. -->
+    <AutoCompleteTextView
+        android:id="@+id/produto"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:completionThreshold="1"
+        android:hint="@string/exemplo_descricao"
+        android:inputType="textCapSentences"
+        android:saveEnabled="false"
+        android:textSize="20sp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:text="R$"
+        android:textColor="#222222"
+        android:textSize="20sp" />
+
+    <EditText
+        android:id="@+id/preco"
+        android:layout_width="110dp"
+        android:layout_height="wrap_content"
+        android:digits="0123456789,."
+        android:hint="0,00"
+        android:inputType="numberDecimal"
+        android:saveEnabled="false"
+        android:textSize="20sp" />
+
+    <Button
+        android:id="@+id/remover"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:contentDescription="Tirar este produto"
+        android:text="✕"
+        android:textSize="18sp" />
+</LinearLayout>

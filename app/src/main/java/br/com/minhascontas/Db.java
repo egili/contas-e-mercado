@@ -22,16 +22,22 @@ public class Db extends SQLiteOpenHelper {
     private final AssetManager assets;
 
     Db(Context context) {
-        super(context, "contas.db", null, 5);
+        super(context, "contas.db", null, 6);
         descricaoFixa = context.getString(R.string.descricao_fixa);
         assets = context.getAssets();
     }
+
+    // Vendas: cada produto da venda com seu valor. O total fica em pagamento.centavos.
+    private static final String TABELA_ITEM = "CREATE TABLE item (id INTEGER PRIMARY KEY AUTOINCREMENT,"
+            + " pagamento_id INTEGER NOT NULL, produto TEXT NOT NULL, centavos INTEGER NOT NULL)";
 
     @Override
     public void onCreate(SQLiteDatabase db) {
         db.execSQL("CREATE TABLE pagamento (id INTEGER PRIMARY KEY AUTOINCREMENT, data TEXT NOT NULL,"
                 + " descricao TEXT NOT NULL, banco TEXT NOT NULL, centavos INTEGER NOT NULL,"
-                + " pago INTEGER NOT NULL DEFAULT 1, quem TEXT NOT NULL DEFAULT '')");
+                + " pago INTEGER NOT NULL DEFAULT 1, quem TEXT NOT NULL DEFAULT '',"
+                + " data_pagamento TEXT NOT NULL DEFAULT '')");
+        db.execSQL(TABELA_ITEM);
     }
 
     @Override
@@ -45,6 +51,10 @@ public class Db extends SQLiteOpenHelper {
         if (antiga < 4) importar(db);
         // Vendas: quem comprou. Nos outros apps fica vazio.
         if (antiga < 5) db.execSQL("ALTER TABLE pagamento ADD COLUMN quem TEXT NOT NULL DEFAULT ''");
+        if (antiga < 6) {
+            db.execSQL("ALTER TABLE pagamento ADD COLUMN data_pagamento TEXT NOT NULL DEFAULT ''");
+            db.execSQL(TABELA_ITEM);
+        }
     }
 
     // Importação única do caderno: assets/importar.csv (data;descricao;banco;valor), fora do git por ter dados pessoais.
@@ -74,6 +84,13 @@ public class Db extends SQLiteOpenHelper {
 
     static String paraCampo(long centavos) {
         return BigDecimal.valueOf(centavos, 2).toPlainString().replace('.', ',');
+    }
+
+    /** Soma os valores dos produtos; campo vazio ou errado conta zero. */
+    static long somar(Iterable<String> valores) {
+        long soma = 0;
+        for (String v : valores) soma += Math.max(0, centavos(v));
+        return soma;
     }
 
     /** yyyy-MM-dd -> dd/MM/yyyy */

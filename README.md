@@ -8,9 +8,9 @@ letras e botões grandes, poucas perguntas, tudo separado por mês.
 | **Contas** | Amarelo | Valor, o que pagou, banco, data | Nu AP, Nu eu, Nu Eliseu, PS, Dinheiro |
 | **Mercado** | Azul | Valor, forma de pagamento, data | Ticket, Nu AP, Nu eu, PS, Dinheiro |
 | **Outros** | Roxo pastel | Valor, o que comprou, forma de pagamento, data | Ticket, Nu AP, Nu eu, PS, Dinheiro |
-| **Contas (simples)** | Amarelo | Valor, o que pagou, data, pago/não pago (sem forma de pagamento) | — |
-| **Mercado (simples)** | Azul | Valor, data (sem forma de pagamento) | — |
-| **Vendas** | Pink | Valor, quem comprou, o que comprou, data, pago/não pago | Dinheiro, Pix (opcional) |
+| **Contas (simples)** | Amarelo | Descrição, valor a pagar, vencimento, pago/não pago e data do pagamento (sem forma de pagamento) | — |
+| **Mercado (simples)** | Azul | Valor, nome do mercado, data da compra (sem forma de pagamento) | — |
+| **Vendas** | Pink | Data da compra, cliente, produtos com valor (total somado), pagamento: pago/não pago, data e forma | Dinheiro, Pix + outras (opcional) |
 
 Além desses, o módulo `tarefas/` gera mais dois apps (flavors `tarefas` e `agenda`):
 

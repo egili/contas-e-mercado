@@ -39,6 +39,10 @@
     <bool name="pedir_forma">true</bool>
     <!-- Pergunta quem comprou (Vendas). -->
     <bool name="pedir_quem">false</bool>
+    <!-- Mostra o campo de descrição antes do valor na tela de cadastro. -->
+    <bool name="descricao_primeiro">false</bool>
+    <!-- Tela de venda: vários produtos com valor, total somado e seção de pagamento. -->
+    <bool name="venda">false</bool>
 
     <string-array name="formas">
         <item>Nu AP</item>

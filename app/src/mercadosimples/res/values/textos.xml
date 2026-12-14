@@ -18,12 +18,20 @@
     <string name="apagado">Compra apagada</string>
     <string name="apagar">Apagar esta compra</string>
     <string name="pergunta_apagar">Apagar esta compra?</string>
-    <string name="descricao_fixa">Mercado</string>
+    <!-- Vazio = mostra o campo "Nome mercado"; o card da tela inicial exibe nome + data + valor. -->
+    <string name="descricao_fixa"></string>
+    <string name="rotulo_descricao">Nome mercado</string>
+    <string name="exemplo_descricao">Ex: Assaí</string>
+    <string name="erro_descricao">Escreva o nome do mercado. Ex: Assaí</string>
+    <string name="rotulo_valor">Valor</string>
+    <string name="rotulo_data">Data da compra (toque para mudar)</string>
 
     <!-- Mostra a caixinha "Pago" (contas previstas não entram no total). -->
     <bool name="marcar_pago">false</bool>
     <!-- Sem pergunta de forma de pagamento (celular com Android 13). -->
     <bool name="pedir_forma">false</bool>
+    <!-- Ordem do cadastro: Nome mercado, valor, data. -->
+    <bool name="descricao_primeiro">true</bool>
 
     <string-array name="formas">
         <item>Ticket</item>
